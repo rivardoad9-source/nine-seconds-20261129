@@ -1,0 +1,199 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Nine seconds before the deadline</title>
+<style>
+  @font-face { font-family: JBM; font-weight: 400; src: url("file:///C:/Users/LENOVO/makefun-work/nine-seconds-assets/fonts/ttf/JetBrainsMono-Regular.ttf"); }
+  @font-face { font-family: JBM; font-weight: 700; src: url("file:///C:/Users/LENOVO/makefun-work/nine-seconds-assets/fonts/ttf/JetBrainsMono-Bold.ttf"); }
+  @font-face { font-family: JBM; font-weight: 800; src: url("file:///C:/Users/LENOVO/makefun-work/nine-seconds-assets/fonts/ttf/JetBrainsMono-ExtraBold.ttf"); }
+  :root { --mag: #c41c83; --ink: #0e0b10; --red: #ff3b4a; --dim: #8a8190; }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+  body { font-family: JBM, monospace; color: #fff; position: relative; }
+  .grid { position: absolute; inset: 0; background-image:
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 60px 60px; }
+  .glow { position: absolute; left: 0; right: 0; top: 380px; height: 520px; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(196,28,131,.28), transparent 65%); }
+  .abs { position: absolute; left: 70px; right: 70px; }
+  #head { top: 80px; display: flex; align-items: center; gap: 22px; font-size: 30px; color: var(--dim); font-weight: 700; }
+  .pill { background: var(--mag); color: #fff; padding: 10px 22px; border-radius: 40px; font-size: 32px; }
+  #brief { top: 160px; font-size: 40px; line-height: 1.25; font-weight: 700; }
+  #stakes { top: 285px; display: flex; align-items: baseline; gap: 28px; }
+  #stakes b { font-size: 132px; color: var(--mag); font-weight: 800; letter-spacing: -4px; }
+  #stakes span { font-size: 32px; color: #e9e3ec; line-height: 1.35; }
+  #clock { top: 530px; text-align: center; font-size: 200px; font-weight: 800; letter-spacing: -8px; transform-origin: 50% 50%; }
+  #clocklbl { top: 500px; text-align: center; font-size: 28px; color: var(--dim); letter-spacing: 6px; font-weight: 700; }
+  #speed { top: 790px; text-align: center; font-size: 30px; font-weight: 700; letter-spacing: 3px; }
+  #count { top: 850px; display: flex; justify-content: space-between; font-size: 34px; font-weight: 700;
+    border-top: 2px solid #2a2330; border-bottom: 2px solid #2a2330; padding: 18px 0; }
+  #count em { font-style: normal; color: var(--mag); }
+  #feed { top: 965px; height: 720px; overflow: hidden; }
+  .card { position: absolute; left: 0; right: 0; height: 104px; border-radius: 18px; background: #1b1520;
+    border: 3px solid #2d2433; padding: 14px 24px; box-sizing: border-box; }
+  .card .row { display: flex; justify-content: space-between; font-size: 28px; color: var(--dim); font-weight: 700; }
+  .card .row .h { color: #fff; }
+  .card .t { font-size: 30px; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card.last { border-color: var(--mag); background: #2a1023; }
+  .tag { background: var(--mag); color: #fff; padding: 2px 14px; border-radius: 10px; margin-left: 14px; }
+  #board { top: 985px; }
+  .place { display: flex; align-items: center; gap: 26px; height: 150px; border-bottom: 2px solid #2a2330; font-size: 48px; font-weight: 800; }
+  .place .n { color: var(--mag); width: 110px; font-size: 64px; }
+  .place .p { margin-left: auto; color: #fff; }
+  #cap { top: 1715px; text-align: center; font-size: 46px; font-weight: 800; line-height: 1.2; }
+  #cap small { display: block; font-size: 30px; color: var(--dim); font-weight: 700; margin-top: 10px; }
+  #stamp { top: 540px; left: 140px; right: 140px; text-align: center; font-size: 170px; font-weight: 800; color: var(--red);
+    border: 14px solid var(--red); border-radius: 28px; padding: 6px 0; background: rgba(14,11,16,.82); }
+  #flash { position: absolute; inset: 0; background: #fff; pointer-events: none; }
+  #hook { top: 1010px; text-align: center; font-size: 84px; font-weight: 800; line-height: 1.12; letter-spacing: -2px; }
+  #hook i { font-style: normal; color: var(--mag); }
+</style>
+</head>
+<body>
+<div class="grid"></div>
+<div class="glow" id="glow"></div>
+<div class="abs" id="head"><span class="pill">make.fun</span><span>BOUNTY · news-image-20261120</span></div>
+<div class="abs" id="brief">"Sum up 20 November's world news in one image"</div>
+<div class="abs" id="stakes"><b>$250</b><span>50 paid places<br>$50 for 1st</span></div>
+<div class="abs" id="clocklbl">TIME TO DEADLINE</div>
+<div class="abs" id="clock"></div>
+<div class="abs" id="speed"></div>
+<div class="abs" id="count"><span>ENTRIES RECEIVED</span><em id="n"></em></div>
+<div class="abs" id="feed"></div>
+<div class="abs" id="board"></div>
+<div class="abs" id="cap"></div>
+<div class="abs" id="hook">THE LAST<br><i>90 SECONDS</i><br>OF A REAL<br>$250 CONTEST</div>
+<div class="abs" id="stamp">LOCKED</div>
+<div id="flash"></div>
+<script>
+// Real data: make.fun's public API for news-image-20261120 (deadline 2026-11-22T00:00:00Z).
+// dt = seconds before the deadline each entry was received. 29,371 entries had landed before this window.
+const BEFORE = 29371;
+const ENTRIES = [
+  { dt: -83.32, h: 'calm-pika-72',    t: 'TODAY AROUND THE WORLD — Friday 20 November 2026' },
+  { dt: -64.14, h: 'gentle-heron-69', t: 'THE WORLD IN ONE DAY — Friday 20 November 2026' },
+  { dt: -58.32, h: 'gagisb',          t: 'Friday 20 November 2026 — 37 Stories, Minimal Edition' },
+  { dt: -46.87, h: 'daring-lynx-34',  t: 'THE WORLD TODAY — Friday 20 November 2026' },
+  { dt: -44.99, h: 'deysumbrella',    t: 'Friday 20 November 2026: 12 stories, 5 regions' },
+  { dt: -41.76, h: 'gaha08975',       t: 'Friday 20 November 2026 — 37 Stories, Newspaper Edition v3' },
+  { dt: -29.99, h: 'zesty-meteor-80', t: 'THE DAILY WORLD — Friday 20 November 2026' },
+  { dt: -26.95, h: 'wingody',         t: 'The World in One Day — Friday 20 November 2026 (40 stories)' },
+  { dt: -18.80, h: 'adul0768',        t: 'Friday 20 November 2026 — 37 Stories, Broadsheet Edition' },
+  { dt: -11.94, h: 'crisp-fox-68',    t: 'ONE DAY ON EARTH — Friday 20 November 2026' },
+];
+const FINAL = [ ['1st', 'superskie', '$50'], ['2nd', 'thunder-rain', '$30'], ['3rd', 'brothermus', '$15'] ];
+const LOCK_V = 22;            // video second at which the contest clock reaches 0
+const LAST = ENTRIES[ENTRIES.length - 1];
+
+// Contest time (seconds relative to the deadline) for a video second v.
+function contestT(v) {
+  if (v < 2.5) return -90 + v * 0.8;                       // hook: almost still
+  if (v < 9) return -88 + (v - 2.5) * (75 / 6.5);          // fast-forward, about 11.5x
+  if (v < LOCK_V) return -13 + (v - 9);                    // the last 13 seconds in real time
+  return 0;
+}
+// Video second at which contest time T is reached (used for slide-in animation).
+function videoAt(T) {
+  if (T < -88) return (T + 90) / 0.8;
+  if (T < -13) return 2.5 + (T + 88) * (6.5 / 75);
+  return 9 + (T + 13);
+}
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function fmtClock(T) {
+  const s = Math.max(0, -T);
+  const whole = Math.floor(s), cs = Math.floor((s - whole) * 100);
+  const mm = String(Math.floor(whole / 60)).padStart(2, '0'), ss = String(whole % 60).padStart(2, '0');
+  return mm + ':' + ss + '.' + String(cs).padStart(2, '0');
+}
+
+function render(v) {
+  const T = contestT(v);
+  const landed = ENTRIES.filter(e => e.dt <= T);
+  const locked = v >= LOCK_V;
+
+  // clock: white, red under 10 s, a pulse on each whole real second near the end
+  const clock = document.getElementById('clock');
+  clock.textContent = locked ? '00:00.00' : fmtClock(T);
+  const red = -T <= 10 || locked;
+  clock.style.color = red ? 'var(--red)' : '#fff';
+  let pulse = 1;
+  if (v >= 9 && !locked) { const f = (T - Math.floor(T)); pulse = 1 + 0.045 * Math.max(0, 1 - f / 0.18); }
+  clock.style.transform = 'scale(' + pulse + ')';
+  document.getElementById('glow').style.opacity = red ? 0.35 + 0.25 * (pulse - 1) / 0.045 : 1;
+
+  const speed = document.getElementById('speed');
+  if (v < 2.5) { speed.textContent = 'REPLAY OF A REAL CONTEST'; speed.style.color = 'var(--dim)'; }
+  else if (v < 9) { speed.textContent = '▶▶ 11× SPEED'; speed.style.color = 'var(--mag)'; }
+  else if (!locked) { speed.textContent = '● REAL TIME'; speed.style.color = 'var(--red)'; }
+  else { speed.textContent = 'FINAL'; speed.style.color = 'var(--dim)'; }
+
+  document.getElementById('n').textContent = (BEFORE + landed.length).toLocaleString('en-US');
+
+  // feed: newest on top, each card drops in over 0.35 s of video time
+  const feed = document.getElementById('feed');
+  feed.innerHTML = '';
+  const shown = landed.slice().reverse().slice(0, 7);
+  const k0 = shown.length ? ease(clamp01((v - videoAt(shown[0].dt)) / 0.35)) : 1;
+  shown.forEach((e, i) => {
+    const y = (i - 1 + k0) * 118;            // the newest drops in, the rest push down one slot
+    const isLast = e === LAST;
+    const div = document.createElement('div');
+    div.className = 'card' + (isLast ? ' last' : '');
+    div.style.top = y + 'px';
+    div.style.opacity = (i === 0 ? k0 : 1) * (locked ? 0 : 1) * (i > 4 ? 0.45 : 1);
+    div.innerHTML = '<div class="row"><span class="h">' + e.h + (isLast ? '<span class="tag">LAST ENTRY</span>' : '') +
+      '</span><span>' + Math.abs(e.dt).toFixed(2) + ' s before close</span></div><div class="t">' + e.t + '</div>';
+    feed.appendChild(div);
+  });
+
+  // board settles after the lock: the final top three slide up one by one
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  if (locked) {
+    FINAL.forEach((p, i) => {
+      const k = ease(clamp01((v - LOCK_V - 0.7 - i * 0.35) / 0.4));
+      const row = document.createElement('div');
+      row.className = 'place';
+      row.style.opacity = k;
+      row.style.transform = 'translateY(' + (1 - k) * 60 + 'px)';
+      row.innerHTML = '<span class="n">' + p[0] + '</span><span>' + p[1] + '</span><span class="p">' + p[2] + '</span>';
+      board.appendChild(row);
+    });
+  }
+
+  // hook text fills the empty feed until the first entry drops in
+  const hook = document.getElementById('hook');
+  const hk = clamp01((videoAt(ENTRIES[0].dt) - v) / 0.3);
+  hook.style.opacity = hk;
+  hook.style.transform = 'scale(' + (0.96 + 0.04 * ease(clamp01(v / 0.4))) + ')';
+
+  // LOCKED stamp slams in at 0
+  const stamp = document.getElementById('stamp');
+  const sk = clamp01((v - LOCK_V) / 0.18);
+  stamp.style.opacity = locked ? 1 : 0;
+  stamp.style.transform = 'rotate(-6deg) scale(' + (1.8 - 0.8 * ease(sk)) + ')';
+  document.getElementById('flash').style.opacity = locked ? 0.55 * Math.max(0, 1 - (v - LOCK_V) / 0.25) : 0;
+
+  // caption: say plainly what is at stake and what the last entry was
+  const cap = document.getElementById('cap');
+  const lastV = videoAt(LAST.dt);
+  let c = '';
+  if (v < 2.5) c = '$250 on the line. 29,381 entries.<small>This really happened.</small>';
+  else if (v < 9) c = 'Entries still landing…<small>the board shuffles with every one</small>';
+  else if (v < lastV) c = 'Thirteen seconds left.<small>Is anyone still coming?</small>';
+  else if (v < lastV + 3.2) c = 'Last entry: crisp-fox-68<small>"ONE DAY ON EARTH", 11.94 s to spare</small>';
+  else if (T < -9) c = 'Then nothing came in.<small>Just the clock.</small>';
+  else if (!locked) c = 'Nine seconds before the deadline.<small>Nothing else came in.</small>';
+  else c = 'LOCKED. 29,381 entries, one board.<small>superskie takes the $50</small>';
+  cap.innerHTML = c;
+}
+
+const params = new URLSearchParams(location.search);
+render(parseFloat(params.get('t') || '0'));
+window.render = render;
+</script>
+</body>
+</html>
