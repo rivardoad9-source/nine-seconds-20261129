@@ -1,5 +1,11 @@
 # Nine seconds before the deadline
 
+[![make.fun bounty](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![rank](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/rivardoad9-source/nine-seconds-20261129/rank.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+[![reward](https://make.fun/badge/post-x-nine-seconds-before-the-20261129-0600/rivardoad9-source/nine-seconds-20261129/reward.svg)](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600)
+
+**The post on X:** https://x.com/Zemiz4/status/2127019468157280390
+
 A 29-second vertical video for make.fun's bounty
 [Nine seconds before the deadline](https://make.fun/bounty/post-x-nine-seconds-before-the-20261129-0600):
 the last 90 seconds of a **real** make.fun contest, replayed from make.fun's public data.
